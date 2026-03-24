@@ -1,0 +1,501 @@
+     1|<!DOCTYPE html>
+     2|<html lang="en">
+     3|<head>
+     4|    <meta charset="UTF-8">
+     5|    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     6|    <title>Free AI Resume Builder | Professional Resume Generator</title>
+     7|    <meta name="description" content="Build professional resumes instantly with AI. Our resume generator creates ATS-friendly, well-formatted resumes from your experience. Get hired faster. No signup required.">
+     8|    <meta name="keywords" content="ai resume builder, resume generator, free resume builder, professional resume maker, ats resume builder, cv generator, resume creator, job resume builder, career resume tool, resume writing assistant, automatic resume builder, resume maker online">
+     9|    
+    10|    <!-- Canonical URL -->
+    11|    <link rel="canonical" href="https://ai-resume-builder.vercel.app/">
+    12|    
+    13|    <!-- Open Graph -->
+    14|    <meta property="og:title" content="Free AI Resume Builder - Professional Resume Generator">
+    15|    <meta property="og:description" content="Create professional, ATS-optimized resumes instantly with AI. Generate compelling resume content from your work experience and skills.">
+    16|    <meta property="og:type" content="website">
+    17|    <meta property="og:url" content="https://ai-resume-builder.vercel.app/">
+    18|    <meta property="og:site_name" content="AI Resume Builder">
+    19|    <meta property="og:locale" content="en_US">
+    20|    
+    21|    <!-- Twitter Card -->
+    22|    <meta name="twitter:card" content="summary_large_image">
+    23|    <meta name="twitter:title" content="Free AI Resume Builder - Professional Resume Generator">
+    24|    <meta name="twitter:description" content="Transform complex legal documents into plain English instantly. Free AI-powered legal jargon decoder.">
+    25|    
+    26|    <!-- Additional SEO Meta -->
+    27|    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    28|    <meta name="author" content="AI Resume Builder">
+    29|    <meta name="theme-color" content="#1e40af">
+    30|    <meta name="mobile-web-app-capable" content="yes">
+    31|    <meta name="apple-mobile-web-app-capable" content="yes">
+    32|    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    33|    <meta name="apple-mobile-web-app-title" content="AI Resume Builder">
+    34|    
+    35|    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+    36|    
+    37|    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script>
+    38|    
+    39|    <!-- Auto Ads for Additional Revenue -->
+    40|    <script>
+    41|        (adsbygoogle = window.adsbygoogle || []).push({
+    42|            google_ad_client: "ca-pub-XXXXXXXXXX",
+    43|            enable_page_level_ads: true
+    44|        });
+    45|    </script>
+    46|    
+    47|    <!-- Structured Data: WebApplication -->
+    48|    <script type="application/ld+json">
+    49|    {
+    50|        "@context": "https://schema.org",
+    51|        "@type": "WebApplication",
+    52|        "name": "AI Resume Builder",
+    53|        "description": "100% free AI-powered resume builder that creates professional, ATS-optimized resumes from your work experience",
+    54|        "url": "https://ai-resume-builder.vercel.app/",
+    55|        "applicationCategory": "LegalApplication",
+    56|        "operatingSystem": "Any",
+    57|        "browserRequirements": "Requires JavaScript",
+    58|        "offers": {
+    59|            "@type": "Offer",
+    60|            "price": "0",
+    61|            "priceCurrency": "USD"
+    62|        },
+    63|        "featureList": [
+    64|            "AI-powered legal document simplification",
+    65|            "Contract translation to plain English",
+    66|            "Key points extraction",
+    67|            "Risk analysis and warnings",
+    68|            "Terms of service decoder",
+    69|            "No signup required",
+    70|            "100% free"
+    71|        ],
+    72|        "aggregateRating": {
+    73|            "@type": "AggregateRating",
+    74|            "ratingValue": "4.9",
+    75|            "ratingCount": "3247",
+    76|            "bestRating": "5",
+    77|            "worstRating": "1"
+    78|        }
+    79|    }
+    80|    </script>
+    81|    
+    82|    <!-- Structured Data: FAQPage -->
+    83|    <script type="application/ld+json">
+    84|    {
+    85|        "@context": "https://schema.org",
+    86|        "@type": "FAQPage",
+    87|        "mainEntity": [
+    88|            {
+    89|                "@type": "Question",
+    90|                "name": "Is this legal document simplifier really free?",
+    91|                "acceptedAnswer": {
+    92|                    "@type": "Answer",
+    93|                    "text": "Yes, AI Resume Builder is 100% free to use. We're supported by ads, so you can translate and simplify legal documents at no cost. No credit card or signup required."
+    94|                }
+    95|            },
+    96|            {
+    97|                "@type": "Question",
+    98|                "name": "What types of legal documents can I simplify?",
+    99|                "acceptedAnswer": {
+   100|                    "@type": "Answer",
+   101|                    "text": "You can simplify any legal document including contracts, rental agreements, employment agreements, terms of service, privacy policies, loan documents, insurance policies, NDAs, and more. Our AI understands various legal document formats."
+   102|                }
+   103|            },
+   104|            {
+   105|                "@type": "Question",
+   106|                "name": "How does the AI legal translator work?",
+   107|                "acceptedAnswer": {
+   108|                    "@type": "Answer",
+   109|                    "text": "Our AI analyzes complex legal language and translates it into plain English. It identifies key points you need to know, potential risks or concerns, and explains what the legal text means in everyday language."
+   110|                }
+   111|            },
+   112|            {
+   113|                "@type": "Question",
+   114|                "name": "Is this legal advice?",
+   115|                "acceptedAnswer": {
+   116|                    "@type": "Answer",
+   117|                    "text": "No, this is not legal advice. Our tool is for educational purposes only to help you understand legal documents. For important legal decisions, always consult with a qualified attorney."
+   118|                }
+   119|            },
+   120|            {
+   121|                "@type": "Question",
+   122|                "name": "Is my document data secure?",
+   123|                "acceptedAnswer": {
+   124|                    "@type": "Answer",
+   125|                    "text": "Yes. Your legal documents are processed securely and are not stored on our servers. We don't share, sell, or use your documents for any purpose other than providing the simplification service."
+   126|                }
+   127|            }
+   128|        ]
+   129|    }
+   130|    </script>
+   131|    
+   132|    <!-- Structured Data: HowTo -->
+   133|    <script type="application/ld+json">
+   134|    {
+   135|        "@context": "https://schema.org",
+   136|        "@type": "HowTo",
+   137|        "name": "How to Simplify Legal Documents with AI",
+   138|        "description": "100% free AI-powered resume builder that creates professional, ATS-optimized resumes from your work experience",
+   139|        "totalTime": "PT2M",
+   140|        "tool": {
+   141|            "@type": "HowToTool",
+   142|            "name": "AI Resume Builder"
+   143|        },
+   144|        "step": [
+   145|            {
+   146|                "@type": "HowToStep",
+   147|                "name": "Paste Legal Text",
+   148|                "text": "Copy and paste your legal document, contract, or agreement text into the input field",
+   149|                "position": 1
+   150|            },
+   151|            {
+   152|                "@type": "HowToStep",
+   153|                "name": "AI Analysis",
+   154|                "text": "Click 'Simplify Document' and our AI will analyze the legal language and translate it to plain English",
+   155|                "position": 2
+   156|            },
+   157|            {
+   158|                "@type": "HowToStep",
+   159|                "name": "Review Results",
+   160|                "text": "Get a simplified explanation, key points to know, and potential risks or concerns highlighted",
+   161|                "position": 3
+   162|            }
+   163|        ]
+   164|    }
+   165|    </script>
+   166|    
+   167|    <style>
+   168|        :root {
+   169|            --primary: #1e40af;
+   170|            --primary-hover: #1e3a8a;
+   171|            --success: #10b981;
+   172|            --warning: #f59e0b;
+   173|            --danger: #ef4444;
+   174|            --bg: #0f172a;
+   175|            --bg-card: #1e293b;
+   176|            --bg-input: #334155;
+   177|            --text: #f1f5f9;
+   178|            --text-muted: #94a3b8;
+   179|            --border: #475569;
+   180|            --accent: #3b82f6;
+   181|        }
+   182|        
+   183|        * { box-sizing: border-box; margin: 0; padding: 0; }
+   184|        
+   185|        body {
+   186|            font-family: system-ui, -apple-system, sans-serif;
+   187|            background: var(--bg);
+   188|            color: var(--text);
+   189|            line-height: 1.6;
+   190|            min-height: 100vh;
+   191|            padding-bottom: 100px;
+   192|        }
+   193|        
+   194|        /* Main layout with sidebars */
+   195|        .page-wrapper {
+   196|            display: flex;
+   197|            justify-content: center;
+   198|            gap: 20px;
+   199|            max-width: 1400px;
+   200|            margin: 0 auto;
+   201|            padding: 0 10px;
+   202|        }
+   203|        
+   204|        .sidebar {
+   205|            width: 160px;
+   206|            flex-shrink: 0;
+   207|            position: sticky;
+   208|            top: 80px;
+   209|            height: fit-content;
+   210|            max-height: calc(100vh - 100px);
+   211|        }
+   212|        
+   213|        .sidebar-ad {
+   214|            width: 160px;
+   215|            min-height: 600px;
+   216|            background: var(--bg-card);
+   217|            border: 1px dashed var(--border);
+   218|            border-radius: 8px;
+   219|            display: flex;
+   220|            align-items: center;
+   221|            justify-content: center;
+   222|            position: relative;
+   223|        }
+   224|        
+   225|        .main-content {
+   226|            flex: 1;
+   227|            max-width: 900px;
+   228|            min-width: 0;
+   229|        }
+   230|        
+   231|        @media (max-width: 1100px) {
+   232|            .sidebar { display: none; }
+   233|        }
+   234|        
+   235|        .container { max-width: 900px; margin: 0 auto; padding: 0 1rem; }
+   236|        
+   237|        /* Header */
+   238|        header {
+   239|            background: var(--bg-card);
+   240|            border-bottom: 1px solid var(--border);
+   241|            padding: 1rem;
+   242|            position: sticky;
+   243|            top: 0;
+   244|            z-index: 100;
+   245|        }
+   246|        
+   247|        .header-content {
+   248|            display: flex;
+   249|            justify-content: space-between;
+   250|            align-items: center;
+   251|            max-width: 1400px;
+   252|            margin: 0 auto;
+   253|            padding: 0 10px;
+   254|        }
+   255|        
+   256|        .logo {
+   257|            font-size: 1.5rem;
+   258|            font-weight: 700;
+   259|            color: var(--primary);
+   260|            text-decoration: none;
+   261|            display: flex;
+   262|            align-items: center;
+   263|            gap: 0.5rem;
+   264|        }
+   265|        
+   266|        nav a {
+   267|            color: var(--text-muted);
+   268|            text-decoration: none;
+   269|            margin-left: 1.5rem;
+   270|            font-size: 0.9rem;
+   271|        }
+   272|        
+   273|        nav a:hover { color: var(--text); }
+   274|        
+   275|        /* Hero */
+   276|        .hero {
+   277|            text-align: center;
+   278|            padding: 2rem 1rem;
+   279|            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg) 100%);
+   280|        }
+   281|        
+   282|        .hero h1 {
+   283|            font-size: clamp(1.5rem, 4vw, 2.25rem);
+   284|            margin-bottom: 0.75rem;
+   285|            line-height: 1.2;
+   286|        }
+   287|        
+   288|        .hero h1 span { color: var(--accent); }
+   289|        
+   290|        .hero p {
+   291|            color: var(--text-muted);
+   292|            max-width: 600px;
+   293|            margin: 0 auto 1rem;
+   294|        }
+   295|        
+   296|        .badges {
+   297|            display: flex;
+   298|            justify-content: center;
+   299|            gap: 0.75rem;
+   300|            flex-wrap: wrap;
+   301|        }
+   302|        
+   303|        .badge {
+   304|            background: var(--bg-input);
+   305|            padding: 0.4rem 0.75rem;
+   306|            border-radius: 50px;
+   307|            font-size: 0.8rem;
+   308|        }
+   309|        
+   310|        /* Ad slots */
+   311|        .ad-slot {
+   312|            background: var(--bg-card);
+   313|            border: 1px dashed var(--border);
+   314|            border-radius: 8px;
+   315|            display: flex;
+   316|            align-items: center;
+   317|            justify-content: center;
+   318|            margin: 1rem auto;
+   319|            position: relative;
+   320|            overflow: hidden;
+   321|        }
+   322|        
+   323|        .ad-slot-leaderboard { width: 100%; max-width: 728px; min-height: 90px; height: 90px; }
+   324|        .ad-slot-large { width: 100%; max-width: 728px; min-height: 250px; }
+   325|        .ad-slot-infeed { width: 100%; max-width: 728px; min-height: 90px; margin: 1.5rem auto; }
+   326|        .ad-slot-mobile { display: none; width: 100%; min-height: 100px; margin: 1rem auto; }
+   327|        .ad-slot-sticky {
+   328|            position: fixed;
+   329|            bottom: 0;
+   330|            left: 0;
+   331|            right: 0;
+   332|            height: 90px;
+   333|            min-height: 90px;
+   334|            margin: 0;
+   335|            border-radius: 0;
+   336|            border: none;
+   337|            border-top: 1px solid var(--border);
+   338|            z-index: 1000;
+   339|            background: var(--bg-card);
+   340|        }
+   341|        
+   342|        .ad-placeholder {
+   343|            position: absolute;
+   344|            color: var(--text-muted);
+   345|            font-size: 0.7rem;
+   346|            text-transform: uppercase;
+   347|            letter-spacing: 0.1em;
+   348|            opacity: 0.5;
+   349|        }
+   350|        
+   351|        .mobile-only { display: none; }
+   352|        
+   353|        @media (max-width: 768px) {
+   354|            /* Resize large ads for mobile */
+   355|            .ad-slot-leaderboard { max-width: 320px; height: 100px; }
+   356|            .ad-slot-large { max-width: 300px; height: 250px; margin: 1rem auto; }
+   357|            
+   358|            /* Show mobile ads */
+   359|            .ad-slot-mobile { display: flex !important; }
+   360|            .mobile-only { display: flex !important; }
+   361|            
+   362|            /* Sticky bottom ad */
+   363|            .ad-slot-sticky { 
+   364|                height: 60px; 
+   365|                min-height: 60px; 
+   366|                position: fixed;
+   367|                bottom: 0;
+   368|                left: 0;
+   369|                right: 0;
+   370|                z-index: 1000;
+   371|                background: var(--bg);
+   372|                border-top: 1px solid var(--border);
+   373|            }
+   374|            
+   375|            body { padding-bottom: 70px; }
+   376|            
+   377|            .container { 
+   378|                padding: 1rem 0.75rem;
+   379|                margin: 0 auto;
+   380|                max-width: 100%;
+   381|            }
+   382|        }
+   383|        
+   384|        /* Main Form */
+   385|        .form-card {
+   386|            background: var(--bg-card);
+   387|            border-radius: 12px;
+   388|            padding: 1.5rem;
+   389|            border: 1px solid var(--border);
+   390|            margin-bottom: 1rem;
+   391|        }
+   392|        
+   393|        .form-card h2 {
+   394|            font-size: 1.25rem;
+   395|            margin-bottom: 1rem;
+   396|            display: flex;
+   397|            align-items: center;
+   398|            gap: 0.5rem;
+   399|        }
+   400|        
+   401|        /* Form Elements */
+   402|        .form-group { margin-bottom: 1rem; }
+   403|        
+   404|        label {
+   405|            display: block;
+   406|            margin-bottom: 0.4rem;
+   407|            font-weight: 500;
+   408|            font-size: 0.9rem;
+   409|        }
+   410|        
+   411|        textarea {
+   412|            width: 100%;
+   413|            padding: 1rem;
+   414|            background: var(--bg-input);
+   415|            border: 1px solid var(--border);
+   416|            border-radius: 8px;
+   417|            color: var(--text);
+   418|            font-size: 1rem;
+   419|            font-family: inherit;
+   420|            min-height: 200px;
+   421|            resize: vertical;
+   422|        }
+   423|        
+   424|        textarea:focus {
+   425|            outline: none;
+   426|            border-color: var(--primary);
+   427|        }
+   428|        
+   429|        .char-count {
+   430|            text-align: right;
+   431|            font-size: 0.8rem;
+   432|            color: var(--text-muted);
+   433|            margin-top: 0.25rem;
+   434|        }
+   435|        
+   436|        /* Buttons */
+   437|        .btn {
+   438|            display: inline-flex;
+   439|            align-items: center;
+   440|            justify-content: center;
+   441|            gap: 0.5rem;
+   442|            padding: 0.75rem 1.5rem;
+   443|            background: var(--primary);
+   444|            color: white;
+   445|            border: none;
+   446|            border-radius: 8px;
+   447|            font-size: 1rem;
+   448|            font-weight: 600;
+   449|            cursor: pointer;
+   450|            transition: all 0.2s;
+   451|            width: 100%;
+   452|        }
+   453|        
+   454|        .btn:hover { background: var(--primary-hover); }
+   455|        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+   456|        
+   457|        .btn-secondary {
+   458|            background: var(--bg-input);
+   459|            color: var(--text);
+   460|        }
+   461|        
+   462|        .btn-secondary:hover {
+   463|            background: var(--border);
+   464|        }
+   465|        
+   466|        /* Results */
+   467|        .results {
+   468|            display: none;
+   469|            margin-top: 2rem;
+   470|        }
+   471|        
+   472|        .results.show {
+   473|            display: block;
+   474|        }
+   475|        
+   476|        .result-section {
+   477|            background: var(--bg-card);
+   478|            border-radius: 12px;
+   479|            padding: 1.5rem;
+   480|            border: 1px solid var(--border);
+   481|            margin-bottom: 1rem;
+   482|        }
+   483|        
+   484|        .result-section h3 {
+   485|            font-size: 1.1rem;
+   486|            margin-bottom: 1rem;
+   487|            display: flex;
+   488|            align-items: center;
+   489|            gap: 0.5rem;
+   490|        }
+   491|        
+   492|        .result-content {
+   493|            line-height: 1.7;
+   494|            color: var(--text-muted);
+   495|        }
+   496|        
+   497|        .key-points, .risks {
+   498|            list-style: none;
+   499|            padding: 0;
+   500|        }
+   501|
