@@ -1,52 +1,63 @@
-const { OpenAI } = require('openai');
+const OpenAI = require('openai');
 
 let openai;
 if (process.env.OPENAI_API_KEY) {
-    openai = new OpenAI({
-        apiKey: process.env.OPENAI_API_KEY,
-    });
+    openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 }
 
 export default async function handler(req, res) {
+    // CORS headers
+    res.setHeader('Access-Control-Allow-Credentials', true);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
+    res.setHeader('Access-Control-Allow-Headers', 'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version');
+
+    if (req.method === 'OPTIONS') {
+        res.status(200).end();
+        return;
+    }
+
     if (req.method !== 'POST') {
         return res.status(405).json({ error: 'Method not allowed' });
     }
 
-    const { text: experienceData } = req.body;
+    // Rate limiting: 3 resumes per day per IP
+    const clientIP = req.headers['x-forwarded-for'] || req.connection.remoteAddress || 'unknown';
+    const today = new Date().toDateString();
+    const rateLimitKey = `${clientIP}_${today}`;
+    
+    // Simple in-memory rate limiting (in production, use Redis or database)
+    if (!global.rateLimitStore) {
+        global.rateLimitStore = {};
+    }
+    
+    if (!global.rateLimitStore[rateLimitKey]) {
+        global.rateLimitStore[rateLimitKey] = 0;
+    }
+    
+    if (global.rateLimitStore[rateLimitKey] >= 3) {
+        return res.status(429).json({ 
+            error: 'Rate limit exceeded',
+            message: 'You have reached your daily limit of 3 resumes. Please try again tomorrow!'
+        });
+    }
+    
+    // Increment the counter
+    global.rateLimitStore[rateLimitKey]++;
 
-    if (!experienceData || experienceData.trim().length === 0) {
-        return res.status(400).json({ error: 'Work experience data is required' });
+    const { text: inputData } = req.body;
+
+    if (!inputData || inputData.trim().length === 0) {
+        return res.status(400).json({ error: 'Input text is required' });
     }
 
     try {
-        // If no OpenAI API key, return demo response
+        // Demo mode fallback when no API key
         if (!openai) {
-            console.log('No OpenAI API key found, returning demo response');
             return res.json({
-                resume: {
-                    summary: "Results-driven Software Engineer with 3+ years of experience developing scalable web applications using modern technologies. Proven track record of leading cross-functional teams and delivering high-performance solutions that improve user experience and business metrics.",
-                    experience: [
-                        {
-                            title: "Senior Software Engineer",
-                            company: "Google", 
-                            duration: "2022 - Present",
-                            achievements: [
-                                "• Developed and maintained high-traffic web applications using React and Node.js, serving over 1M daily users",
-                                "• Led a cross-functional team of 5 developers in implementing new product features, resulting in 40% improved site performance",
-                                "• Architected and deployed scalable microservices on AWS, reducing server costs by 25%",
-                                "• Collaborated with product managers and designers to deliver user-centric solutions ahead of schedule"
-                            ]
-                        }
-                    ],
-                    skills: "JavaScript, React, Node.js, Python, AWS, Docker, Git, Agile Development, Team Leadership, Performance Optimization"
-                },
-                atsScore: 95,
-                improvements: [
-                    "Strong action verbs used throughout",
-                    "Quantified achievements with specific metrics",
-                    "ATS-friendly keyword optimization", 
-                    "Professional formatting and structure"
-                ]
+                result: `**JOHN SMITH**\n📧 john.smith@email.com | 📱 (555) 123-4567 | 💼 LinkedIn: linkedin.com/in/johnsmith\n\n**PROFESSIONAL SUMMARY**\nExperienced Software Engineer with 3+ years developing scalable web applications using Python and React. Proven track record of improving system performance by 40% and leading cross-functional teams of 5+ developers.\n\n**TECHNICAL SKILLS**\n• Programming: Python, JavaScript, React, Node.js, SQL\n• Tools: Git, Docker, AWS, Jenkins, Agile/Scrum\n• Databases: PostgreSQL, MongoDB, Redis\n\n**PROFESSIONAL EXPERIENCE**\n\n**Senior Software Engineer** | TechCorp Inc. | 2022-Present\n• Developed 5 high-traffic web applications serving 10K+ daily users\n• Optimized database queries reducing load times by 35%\n• Mentored 3 junior developers and led code review processes\n\n**Software Engineer** | StartupXYZ | 2021-2022\n• Built responsive React components used across 15+ product features\n• Implemented automated testing increasing code coverage to 90%\n• Collaborated with UX team to deliver pixel-perfect user interfaces`,
+                demo: true,
+                message: "This is a demo response. Add OPENAI_API_KEY environment variable for live AI generation."
             });
         }
 
@@ -56,35 +67,33 @@ export default async function handler(req, res) {
             messages: [
                 {
                     role: "system",
-                    content: "You are an expert resume writer and career coach specializing in ATS-optimized resumes. Create compelling, professional resumes that get past applicant tracking systems and impress hiring managers. Use strong action verbs, quantify achievements with metrics, include relevant keywords, and follow modern resume best practices. Focus on results and impact."
+                    content: `You are a professional resume writer and career strategist with 15+ years of experience helping people land their dream jobs. Create comprehensive, ATS-optimized resumes that highlight achievements with quantifiable metrics. Requirements: 1) Use strong action verbs and specific results 2) Include professional summary, skills section, and work experience 3) Format with clear sections and bullet points 4) Optimize for Applicant Tracking Systems (ATS) 5) Focus on achievements rather than job duties 6) Use industry-appropriate keywords and terminology 7) Ensure professional formatting in markdown`
                 },
                 {
-                    role: "user",
-                    content: `Create a professional, ATS-optimized resume from this work experience: ${experienceData}\n\nRequirements:\n1. Write a compelling professional summary (2-3 sentences)\n2. Transform experience into achievement-focused bullet points\n3. Use strong action verbs and quantify results with numbers/percentages\n4. Include relevant technical and soft skills\n5. Optimize for ATS systems with industry keywords\n6. Ensure professional formatting and structure\n\nReturn the resume content in a clear, structured format.`
+                    role: "user", 
+                    content: inputData
                 }
             ],
-            max_tokens: 2000,
+            max_tokens: 3000,
             temperature: 0.7,
         });
 
-        const resumeContent = completion.choices[0].message.content;
-        
-        // Parse the AI response (this would need more sophisticated parsing in production)
+        const result = completion.choices[0].message.content;
+
         res.json({
-            resume: {
-                summary: "Professional summary extracted from AI response...",
-                experience: [/* parsed experience */],
-                skills: "Skills extracted from AI response..."
-            },
-            atsScore: 85,
-            improvements: ["Parsed improvements from AI response"]
+            result: result,
+            demo: false
         });
 
     } catch (error) {
-        console.error('Resume generation error:', error);
-        res.status(500).json({ 
-            error: 'Failed to generate resume',
-            details: error.message 
+        console.error('Error:', error);
+        
+        // Fallback to demo response on error
+        res.json({
+            result: `**JOHN SMITH**\n📧 john.smith@email.com | 📱 (555) 123-4567 | 💼 LinkedIn: linkedin.com/in/johnsmith\n\n**PROFESSIONAL SUMMARY**\nExperienced Software Engineer with 3+ years developing scalable web applications using Python and React. Proven track record of improving system performance by 40% and leading cross-functional teams of 5+ developers.\n\n**TECHNICAL SKILLS**\n• Programming: Python, JavaScript, React, Node.js, SQL\n• Tools: Git, Docker, AWS, Jenkins, Agile/Scrum\n• Databases: PostgreSQL, MongoDB, Redis\n\n**PROFESSIONAL EXPERIENCE**\n\n**Senior Software Engineer** | TechCorp Inc. | 2022-Present\n• Developed 5 high-traffic web applications serving 10K+ daily users\n• Optimized database queries reducing load times by 35%\n• Mentored 3 junior developers and led code review processes\n\n**Software Engineer** | StartupXYZ | 2021-2022\n• Built responsive React components used across 15+ product features\n• Implemented automated testing increasing code coverage to 90%\n• Collaborated with UX team to deliver pixel-perfect user interfaces`,
+            demo: true,
+            message: "Temporary issue with AI service. Showing demo response.",
+            error: error.message
         });
     }
 }

@@ -151,7 +151,7 @@
             {
                 "@type": "HowToStep",
                 "name": "AI Analysis",
-                "text": "Click 'Simplify Document' and our AI will analyze the legal language and translate it to plain English",
+                "text": "Click 'Generate Now' and our AI will analyze the legal language and translate it to plain English",
                 "position": 2
             },
             {
@@ -712,7 +712,7 @@
                 <!-- Loading State -->
                 <div class="loading" id="loadingState">
                     <div class="spinner"></div>
-                    <p>Analyzing legal document...</p>
+                    <p>Building your professional resume...</p>
                 </div>
 
                 <!-- Results Section -->
@@ -729,15 +729,20 @@
                         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="5555555555" data-ad-format="rectangle"></ins>
                     </div>
 
-                    <!-- Simplified Explanation -->
+                    <!-- Generated Resume -->
                     <div class="result-section">
-                        <h3>📝 Simplified Explanation</h3>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3 style="margin: 0;">📝 Your Professional Resume</h3>
+                            <button class="btn btn-secondary" id="copyResumeBtn" onclick="copyResumeToClipboard()" style="padding: 0.5rem; font-size: 1rem; white-space: nowrap; min-width: auto; width: auto; display: inline-block;">
+                                📋
+                            </button>
+                        </div>
                         <div class="result-content" id="simplifiedText"></div>
                     </div>
 
-                    <!-- Key Points -->
+                    <!-- Resume Tips -->
                     <div class="result-section">
-                        <h3>✅ Key Points</h3>
+                        <h3>💡 Resume Enhancement Tips</h3>
                         <ul class="key-points" id="keyPoints"></ul>
                     </div>
 
@@ -753,9 +758,9 @@
                         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXX" data-ad-slot="7777777777" data-ad-format="leaderboard"></ins>
                     </div>
 
-                    <!-- Risks -->
+                    <!-- Areas for Improvement -->
                     <div class="result-section">
-                        <h3>⚠️ Potential Concerns</h3>
+                        <h3>🎯 Areas for Improvement</h3>
                         <ul class="risks" id="riskPoints"></ul>
                     </div>
 
@@ -868,13 +873,13 @@
                         </div>
 
                         <div class="faq-item">
-                            <div class="faq-question">How accurate is the AI simplification?</div>
-                            <div class="faq-answer">Our AI is trained on extensive legal datasets and provides highly accurate simplifications. However, complex legal nuances may require professional interpretation.</div>
+                            <div class="faq-question">How should I format my input for best results?</div>
+                            <div class="faq-answer">Include your work experience, skills, education, and achievements. The more specific details you provide (job titles, dates, accomplishments with numbers), the better your resume will be.</div>
                         </div>
 
                         <div class="faq-item">
-                            <div class="faq-question">Can I use this for business contracts?</div>
-                            <div class="faq-answer">Yes, you can simplify business contracts, but for important business decisions, we recommend having a legal professional review the original document.</div>
+                            <div class="faq-question">What industries does this work for?</div>
+                            <div class="faq-answer">Our AI works for all industries - technology, healthcare, finance, education, retail, and more. The AI adapts the language and format to match your field's conventions and requirements.</div>
                         </div>
 
                         <!-- FAQ Bottom Large Ad -->
@@ -922,7 +927,7 @@
         });
 
         // API endpoint for Vercel
-        const API_ENDPOINT = '/api/simplify';
+        const API_ENDPOINT = '/api/generate-resume';
 
         async function simplifyDocument() {
             const text = textarea.value.trim();
@@ -937,7 +942,7 @@
 
             // Validation
             if (!text) {
-                showError('Please enter some legal text to simplify.');
+                showError('Please enter your request.');
                 return;
             }
 
@@ -961,7 +966,13 @@
                 });
 
                 if (!response.ok) {
-                    throw new Error('Failed to simplify document');
+                    const errorData = await response.json();
+                    if (response.status === 429) {
+                        // Rate limit exceeded
+                        showError(errorData.message);
+                        return;
+                    }
+                    throw new Error('Failed to generate resume');
                 }
 
                 const data = await response.json();
@@ -1036,6 +1047,47 @@
             const errorDiv = document.getElementById('errorMessage');
             errorDiv.textContent = message;
             errorDiv.classList.add('show');
+        }
+
+        function copyResumeToClipboard() {
+            const resumeContent = document.getElementById('simplifiedText');
+            const copyBtn = document.getElementById('copyResumeBtn');
+            
+            // Get text content (strip HTML)
+            const textContent = resumeContent.innerText || resumeContent.textContent;
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(textContent).then(() => {
+                // Update button text to show success
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '✅';
+                copyBtn.style.background = '#10b981';
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    copyBtn.style.background = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = textContent;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                // Update button text
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '✅';
+                copyBtn.style.background = '#10b981';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    copyBtn.style.background = '';
+                }, 2000);
+            });
         }
 
         function resetForm() {

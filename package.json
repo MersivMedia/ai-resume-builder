@@ -1,9 +1,9 @@
 {
-  "name": "legal-simple-ai",
+  "name": "ai-resume-builder",
   "version": "1.0.0",
-  "description": "AI-powered legal document simplifier - translate complex legal text into plain English",
+  "description": "AI-powered resume builder - create professional resumes with AI assistance",
   "private": true,
   "dependencies": {
-    "openai": "^3.3.0"
+    "openai": "^4.0.0"
   }
 }
